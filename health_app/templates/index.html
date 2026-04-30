@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI & Calorie Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 30px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 4px;
+            font-weight: bold;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .resultaten {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #eaf4fb;
+            border-left: 4px solid #3498db;
+            border-radius: 5px;
+        }
+        .resultaten h2 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .resultaten p {
+            font-size: 1.05em;
+            color: #333;
+            margin: 8px 0;
+        }
+        .resultaten span {
+            font-weight: bold;
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>BMI & Calorie Calculator</h1>
+    <p class="subtitle"> Voer je gegevens in</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="weight">Gewicht (kg)</label>
+        <input type="number" id="weight" name="weight" step="0.1" min="30" max="300"
+               value="{{ weight }}" placeholder="bv. 70" required>
+
+        <label for="height">Lengte (cm)</label>
+        <input type="number" id="height" name="height" step="0.1" min="100" max="250"
+               value="{{ height }}" placeholder="bv. 175" required>
+
+        <label for="age">Leeftijd</label>
+        <input type="number" id="age" name="age" min="10" max="120"
+               value="{{ age }}" placeholder="bv. 22" required>
+
+        <label for="gender">Geslacht</label>
+        <select id="gender" name="gender">
+            <option value="man"   {% if gender == "man" %}selected{% endif %}>Man</option>
+            <option value="vrouw" {% if gender == "vrouw" %}selected{% endif %}>Vrouw</option>
+        </select>
+
+        <label for="activity">Activiteitsniveau</label>
+        <select id="activity" name="activity">
+            <option value="weinig"      {% if activity == "weinig" %}selected{% endif %}>Weinig (zittend werk)</option>
+            <option value="licht"       {% if activity == "licht" %}selected{% endif %}>Licht actief (1-3x/week)</option>
+            <option value="matig"       {% if activity == "matig" %}selected{% endif %}>Matig actief (3-5x/week)</option>
+            <option value="actief"      {% if activity == "actief" %}selected{% endif %}>Actief (6-7x/week)</option>
+            <option value="zeer actief" {% if activity == "zeer actief" %}selected{% endif %}>Zeer actief (atleet)</option>
+        </select>
+
+        <button type="submit">Bereken</button>
+    </form>
+
+    {% if bmi %}
+    <div class="resultaten">
+        <h2>Resultaten</h2>
+        <p>BMI: <span>{{ bmi }}</span></p>
+        <p>Categorie: <span>{{ category }}</span></p>
+        <p>Dagelijkse caloriebehoefte: <span>{{ calories }} kcal</span></p>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
